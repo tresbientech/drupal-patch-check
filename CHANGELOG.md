@@ -5,6 +5,20 @@ recorded in the repository history.
 
 This project is pre-1.0. A minor version may remove an option.
 
+## 0.23.1
+
+Released 2026-11-28.
+
+### Changed
+
+- The package description starts with the plugin's name, Drupal Patch Check.
+
+### Fixed
+
+- A patch on a `dev-1.x` or `1.x-dev` install of a project whose branch is
+  `8.x-1.x` gets a verdict. It used to come back unknown. The fix is in the
+  service, so every plugin version gets it.
+
 ## 0.23.0
 
 Released 2026-10-18. Needs Composer 2.6 or newer.

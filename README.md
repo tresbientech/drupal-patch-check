@@ -357,9 +357,6 @@ Every setting lives under `extra.drupal-patch-check` in your composer.json.
 
 `hook` covers the verdicts alone. The merge request warning prints either way.
 
-A leftover `private-paths` setting prints
-`drupatch: extra.drupal-patch-check.private-paths is no longer read: no path of your own leaves the site`.
-
 ### What the request holds
 
 The request is about your drupal.org packages: the ones composer installed from

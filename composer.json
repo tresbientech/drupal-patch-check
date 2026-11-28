@@ -1,6 +1,6 @@
 {
     "name": "tresbientech/drupal-patch-check",
-    "description": "Checks whether a Drupal site's composer patches still apply, are already in the release, or need a re-roll.",
+    "description": "Drupal Patch Check: checks whether a Drupal site's composer patches still apply, are already in the release, or need a re-roll.",
     "license": "MIT",
     "type": "composer-plugin",
     "keywords": [
