@@ -43,7 +43,8 @@ Released 2026-09-21. Needs patchcheck deployed on 2026-09-21 or later.
 ### Removed
 
 - `--drop-tests` and `--keep-tests`, on `reroll`, `add` and
-  `upgrade-patch-manager`. A run that passes either option gets a message that the option is gone.
+  `upgrade-patch-manager`. A run that passes either option gets a message that
+  the option is gone.
 
 ### Added
 
@@ -70,12 +71,12 @@ already affected.
 ## 0.21.0
 
 - `drupatch:add <issue>` takes the URL of an issue, a work item or a merge
-  request. The command ranks the requests against the installed release and
-  copies the chosen diff, and requests a verdict. A failing patch is re-rolled,
-  and the patch is declared and applied.
+  request. The command ranks the requests against the installed release,
+  copies the chosen diff and requests a verdict. It re-rolls a failing patch,
+  then declares and applies it.
 - `drupatch:upgrade-patch-manager` moves a 1.x site to 2.x in one run.
-- On a 2.x site, `drupatch:check` fails a patch as `refused by 2.x` when only a lenient
-  apply accepted it.
+- On a 2.x site, `drupatch:check` fails a patch as `refused by 2.x` when only a
+  lenient apply accepted it.
 - Provenance moved from the `# drupatch` line into `extra.drupatch`.
 - `--package drupal` selects `drupal/core`. Every core copy lands in
   `patch/core/`, named after the package.
@@ -95,8 +96,8 @@ already affected.
 
 ## 0.18.0
 
-- With `extra.drupal-patch-check.private-paths` on, the request leaves out the
-  paths of the patches of the site. Off by default.
+- Set `extra.drupal-patch-check.private-paths` to leave the paths of the
+  patches of the site out of the request. Off by default.
 - The request never contains a patch title or `extra.patches`.
 
 ## 0.17.1

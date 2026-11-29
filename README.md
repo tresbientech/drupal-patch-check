@@ -104,9 +104,9 @@ Both the title-to-file map and the expanded object form are read.
 | `--vendor` | upgrade | Copies every patch into the site. Without it, only the patches that a re-roll lands on. |
 
 A re-roll leaves out the files that a release package does not ship. It reads
-the archive of the release tag to find them. `--from-source` keeps every hunk
-instead, for a site installed from source, because that site has every file. The run prints a count,
-as in `the re-roll left out 2 files your release does not ship, so your patch
+the archive of the release tag to find them. With `--from-source`, every hunk
+stays, which suits a site installed from source, because that site has every
+file. The run prints a count, as in `the re-roll left out 2 files your release does not ship, so your patch
 holds the fix alone`.
 
 The re-roll, the pin and the add check git for the state of composer.json and
@@ -170,8 +170,8 @@ cweagans/composer-patches 2.x. On a 1.x site it points to
 
 The run:
 
-- takes the issue's only merge request, or lists them and asks which one
-- copies the diff into the site and asks the service for a verdict
+- takes the issue's only merge request, or lists them and prompts for one
+- copies the diff into the site and requests a verdict from the service
 - re-rolls a patch that fails, over the copy
 - removes the copy and declares nothing when the release already contains the fix
 - declares nothing when a re-roll has regions left to decide, and prints them
@@ -196,7 +196,7 @@ is downloaded on every install. On a site that runs cweagans/composer-patches
 A check run also prints `declared as a merge request URL` under each such row.
 You cannot turn the warning off with a setting, and it makes no network call.
 The add and the upgrade do not print it. 2.x records a hash per patch and
-refuses bytes that changed, so a 2.x site never sees it.
+rejects bytes that changed, so a 2.x site never sees it.
 
 `composer drupatch:pin` copies the patch into your repository and points the
 declaration at the file:
@@ -238,12 +238,12 @@ copies into `patches.lock.json` untouched:
 ```
 
 Once the declaration points at a file, that record is the only link back to the
-merge request. `pin --refresh` reads it, looks for new commits on the request, and
-fetches them. A bare `pin` run does not look at a copy that is already in
-place. Nothing else fetches new bytes.
+merge request. `pin --refresh` reads it, looks for new commits on the request,
+and fetches them. A bare `pin` run does not check the request for a copy that
+is already in place. Nothing else fetches new bytes.
 
 The record has no hash. 2.x hashes every patch that it locks, a local file
-included, and refuses a patch if its bytes changed.
+included, and rejects a patch if its bytes changed.
 
 Pin does not overwrite a copied patch that git reports as changed. `--force`
 does.
@@ -297,13 +297,13 @@ it. Pass `--mr <number>` to pick the request for a run that cannot prompt.
 | `applies` | The patch applies to the release and its fix is not upstream. Keep it. |
 | `merged` | The fix is already in the release. Drop the entry. |
 | `conflicts` | The patch does not apply and its fix is not upstream. |
-| `unknown` | The patch was sent and came back without a verdict, and the row gives the reason. |
+| `unknown` | The patch was sent and came back without a verdict, and the row shows the reason. |
 | `skipped` | The patch was never sent, so it has no verdict. `drupatch:check` lists these. A re-roll run lists them only when it judged nothing. |
 
-A patch can apply and still leave a file that the site cannot load. The plugin checks PHP, YAML,
-JSON, JavaScript and Twig files for this. The verdict stays `applies`, and a
-line under the row starts with `broken syntax`, followed by the file and line. The check
-headline counts every patch. The package tally, the `patches:` tally and the
+A patch can apply and still leave a file that the site cannot load. The
+service reads PHP, YAML, JSON, JavaScript and Twig files for this. The verdict
+stays `applies`, and a line under the row starts with `broken syntax`,
+followed by the file and line. The check headline counts every patch. The package tally, the `patches:` tally and the
 hook headline count broken syntax separately.
 
 On a 2.x site, a patch that only a lenient apply accepts is `refused by 2.x`.
@@ -383,7 +383,7 @@ Sent:
 - `installed_core`: the core requirement of each installed release, read
   from your vendor directory
 - `drop_tests`: what a re-roll does with a file that the release package leaves
-  out, sent only with `--from-source`, which keeps every hunk
+  out, sent only with `--from-source`, where every hunk stays
 
 For each declaration, the request has:
 
@@ -402,8 +402,8 @@ Not sent:
   never mentioned
 - your `repositories`, `config`, `autoload` and `scripts`
 - the titles that you gave your patches
-- the paths of your patches, and the URL of every patch that you declared,
-  other than the URL of a merge request
+- the paths of your patches, and every patch URL that you declared,
+  unless it is a merge request URL
 - a copied patch's head commit, fetch date and re-roll release
 - a copied patch's URL on any host other than drupal.org and git.drupalcode.org
 
@@ -412,8 +412,7 @@ reader your client and your ticket number, so the request never contains it. A
 URL on another host can reveal as much, so the request leaves it out too. The
 URL of a merge request is sent, declared or copied, and so is the URL of a
 drupal.org attachment that you pinned. Both are public pages. The service reads
-a merge request. That is how it detects a release that already contains the
-fix.
+a merge request to report whether a release already contains the fix.
 
 The request always contains the patch text as written, because the service
 judges it. If a patch repeats the ticket number in a comment, the comment is
