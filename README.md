@@ -196,7 +196,7 @@ is downloaded on every install. On a site that runs cweagans/composer-patches
 A check run also prints `declared as a merge request URL` under each such row.
 You cannot turn the warning off with a setting, and it makes no network call.
 The add and the upgrade do not print it. 2.x records a hash per patch and
-rejects bytes that changed, so a 2.x site never sees it.
+rejects bytes that changed, so the warning never appears on a 2.x site.
 
 `composer drupatch:pin` copies the patch into your repository and points the
 declaration at the file:
@@ -383,7 +383,7 @@ Sent:
 - `installed_core`: the core requirement of each installed release, read
   from your vendor directory
 - `drop_tests`: what a re-roll does with a file that the release package leaves
-  out, sent only with `--from-source`, where every hunk stays
+  out, sent only with `--from-source`, an option under which every hunk is kept
 
 For each declaration, the request has:
 
@@ -403,7 +403,7 @@ Not sent:
 - your `repositories`, `config`, `autoload` and `scripts`
 - the titles that you gave your patches
 - the paths of your patches, and every patch URL that you declared,
-  unless it is a merge request URL
+  unless it is the URL of a merge request
 - a copied patch's head commit, fetch date and re-roll release
 - a copied patch's URL on any host other than drupal.org and git.drupalcode.org
 
