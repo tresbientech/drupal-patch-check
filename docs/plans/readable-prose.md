@@ -58,7 +58,7 @@ Rewrite about 3,700 words of Markdown to the rules of D1, with the same facts.
 
 ### What to build
 
-Run the scan on the whole repo after the other phases, then the suite.
+Run the scan on the whole repo after the other phases. Then run the suite.
 
 ### Acceptance criteria
 
@@ -72,3 +72,12 @@ Run the scan on the whole repo after the other phases, then the suite.
 ## False hits
 
 Each line is one parser hit that stays, as `` - `PATH` FAMILY: `FOUND` ``.
+- `CHANGELOG.md` noun-stack: `Drupal Patch Check`
+- `README.md` noun-stack: `Très Bien Tech`
+- `README.md` dropped-that: `files ... ship`
+- `README.md` inanimate-subject: `patch holds`
+- `README.md` dropped-that: `report ... contains`
+- `README.md` dropped-that: `records ... came`
+- `docs/plans/readable-prose.md` long-gaps: `mean link 2.95 > 2.94 over 2 sentences; longest link in: [ ] CODE exits 0. [ ] CODE exits 0. [ ] CODE, run on the phase's com`
+- `docs/plans/readable-prose.md` noun-stack: `CODE-CODE FAMILY`
+- `docs/plans/readable-prose.md` noun-stack: `CODE noun-stack`
