@@ -81,3 +81,4 @@ Each line is one parser hit that stays, as `` - `PATH` FAMILY: `FOUND` ``.
 - `docs/plans/readable-prose.md` long-gaps: `mean link 2.95 > 2.94 over 2 sentences; longest link in: [ ] CODE exits 0. [ ] CODE exits 0. [ ] CODE, run on the phase's com`
 - `docs/plans/readable-prose.md` noun-stack: `CODE-CODE FAMILY`
 - `docs/plans/readable-prose.md` noun-stack: `CODE noun-stack`
+- `README.md` dropped-that: `paths ... keep`

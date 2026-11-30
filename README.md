@@ -104,9 +104,7 @@ Both the title-to-file map and the expanded object form are read.
 | `--vendor` | upgrade | Copies every patch into the site. Without it, only the patches that a re-roll lands on. |
 
 A re-roll leaves out the files that a release package does not ship. It reads
-the archive of the release tag to find them. With `--from-source`, every hunk
-stays, which suits a site installed from source, because that site has every
-file. The run prints a count, as in `the re-roll left out 2 files your release does not ship, so your patch
+the archive of the release tag to find them. With `--from-source`, every hunk stays. That option is for a site installed from source, because that site has every file. The run prints a count, as in `the re-roll left out 2 files your release does not ship, so your patch
 holds the fix alone`.
 
 The re-roll, the pin and the add check git for the state of composer.json and
@@ -239,8 +237,7 @@ copies into `patches.lock.json` untouched:
 
 Once the declaration points at a file, that record is the only link back to the
 merge request. `pin --refresh` reads it, looks for new commits on the request,
-and fetches them. A bare `pin` run does not check the request for a copy that
-is already in place. Nothing else fetches new bytes.
+and fetches them. A bare `pin` run does not look for new commits on the request when a copy is already in place. Nothing else fetches new bytes.
 
 The record has no hash. 2.x hashes every patch that it locks, a local file
 included, and rejects a patch if its bytes changed.
@@ -307,7 +304,7 @@ followed by the file and line. The check headline counts every patch. The packag
 hook headline count broken syntax separately.
 
 On a 2.x site, a patch that only a lenient apply accepts is `refused by 2.x`.
-The check, the re-roll and the add show it this way, and the hook prints the
+The check, the re-roll and the add interpret it this way, and the hook prints the
 verdict as the service sent it. The verdict stays `applies`, and both tallies
 count it separately:
 
@@ -380,7 +377,7 @@ Sent:
 - `reroll`: whether the run requests re-rolls
 - `candidates`: with `--target`, the release that composer would install for each
   patched package
-- `installed_core`: the core requirement of each installed release, read
+- `installed_core`: the core requirement that each installed release declares, read
   from your vendor directory
 - `drop_tests`: what a re-roll does with a file that the release package leaves
   out, sent only with `--from-source`, an option under which every hunk is kept
@@ -402,7 +399,7 @@ Not sent:
   never mentioned
 - your `repositories`, `config`, `autoload` and `scripts`
 - the titles that you gave your patches
-- the paths of your patches, and every patch URL that you declared,
+- the paths where you keep your patches, and every patch URL that you declared,
   unless it is the URL of a merge request
 - a copied patch's head commit, fetch date and re-roll release
 - a copied patch's URL on any host other than drupal.org and git.drupalcode.org
